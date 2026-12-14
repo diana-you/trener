@@ -101,6 +101,21 @@ summary::after{content:"+";font-family:var(--hf);font-size:26px;color:var(--cham
 details[open] summary::after{content:"–"}
 details>div{padding:0 0 18px}
 
+
+/* выбор месяца */
+.mdl{position:fixed;inset:0;z-index:20;background:rgba(58,34,28,.55);display:flex;align-items:center;justify-content:center;padding:16px}
+.mdl[hidden]{display:none}
+.mcard{background:var(--parch);border-radius:22px;max-width:520px;width:100%;padding:26px 24px 22px;position:relative;max-height:92vh;overflow:auto}
+.mcard h2{font-size:30px;margin:0 0 8px;padding-right:40px}
+.mcard p{font-size:15px}
+.mx{position:absolute;right:14px;top:14px;width:44px;height:44px;border-radius:50%;border:2px solid var(--esp);background:transparent;color:var(--esp);font-size:22px;cursor:pointer}
+.mopts{display:grid;gap:10px;margin:16px 0 8px}
+.mopt{display:block;text-decoration:none;color:var(--esp);background:var(--white);border:2px solid var(--line);border-radius:16px;padding:14px 16px}
+.mopt:hover{border-color:var(--esp)}
+.mopt b{display:block;font-family:var(--hf);font-size:21px;text-transform:uppercase;letter-spacing:.03em}
+.mopt span{display:block;font-size:14px;color:var(--brown);margin-top:2px}
+.mopt.off{opacity:.5;pointer-events:none}
+
 /* подвал */
 footer{background:var(--esp);color:var(--parch);padding:48px 0 32px;font-size:15px}
 footer a{color:var(--pale)} footer a:hover{color:var(--white)}
@@ -141,7 +156,7 @@ footer p{margin:0 0 6px}
       <h1>Тренировка для&nbsp;мозга <span class="h1sub">5&nbsp;минут в&nbsp;день</span></h1>
       <p class="lead">Интерактивный тренажёр, который ты настраиваешь под себя. Выбираешь цель на месяц и решаешь, сколько упражнений будет на память, внимание, логику и другие навыки. Проходишь короткий тест прямо на сайте — и получаешь персональную программу на 30 дней: по 3 упражнения в день, около 5 минут.</p>
       <div class="cta">
-        <a class="btn" href="https://link.payform.ru/?paymentLinkId=cdb93ee0-7c50-4646-9b69-3e0d1392c12e">Хочу тренажёр · 999 ₽</a>
+        <button class="btn buy" type="button">Хочу тренажёр · 999 ₽</button>
         <a class="btn ghost" href="#how">Как это работает</a>
       </div>
       <p class="note">Без регистрации и приложений. Лучше распечатать, но можно решать на листке с экрана.</p>
@@ -211,7 +226,7 @@ footer p{margin:0 0 6px}
       </div>
       <div class="price-side">
         <div class="price">999 ₽<small>за один месяц тренировок</small></div>
-        <a class="btn" id="buy" href="https://link.payform.ru/?paymentLinkId=cdb93ee0-7c50-4646-9b69-3e0d1392c12e">Купить</a>
+        <button class="btn buy" id="buy" type="button">Купить</button>
       </div>
     </div>
     <p class="note" style="text-align:center">После оплаты откроется страница, где ты соберёшь и скачаешь свой тренажёр.</p>
@@ -221,7 +236,8 @@ footer p{margin:0 0 6px}
 <section id="faq">
   <div class="wrap faq">
     <h2>Вопросы</h2>
-    <details><summary>Как я получу тренажёр?</summary><div><p>Сразу после оплаты ты попадёшь на страницу-конструктор. Там выбираешь цель, проходишь тест ДО и скачиваешь готовый PDF. Ссылку на страницу мы также пришлём на почту, указанную при оплате.</p></div></details>
+    <details><summary>Как я получу тренажёр?</summary><div><p>Перед оплатой выбираешь месяц занятий. Сразу после оплаты попадаешь на страницу-конструктор этого месяца: выбираешь цель, проходишь тест ДО и собираешь свой PDF. Ссылку на страницу пришлём и на почту, указанную при оплате.</p></div></details>
+    <details><summary>Можно ли пересобрать тренажёр?</summary><div><p>Нет: тренажёр собирается один раз, поэтому перед сборкой спокойно выбери цель и проценты — сайт покажет обложку и первые страницы. Готовый файл сохрани себе: скачать его ещё раз можно на том же устройстве и в том же браузере.</p></div></details>
     <details><summary>Нужна ли регистрация?</summary><div><p>Нет. Ни аккаунта, ни приложения — только PDF-файл, который остаётся у тебя.</p></div></details>
     <details><summary>Сколько времени занимает тренировка?</summary><div><p>Около 5 минут в день: три коротких упражнения. Их удобно делать утром, в дороге или в перерыве.</p></div></details>
     <details><summary>С какого месяца начинать?</summary><div><p>С первого. Во втором и третьем месяце появляются новые типы упражнений, а задания становятся сложнее.</p></div></details>
@@ -260,7 +276,7 @@ footer p{margin:0 0 6px}
         <h4>2. Цена и оплата</h4>
         <p>Стоимость доступа на один месяц указана на сайте на момент оплаты. Скидки по промокодам применяются на странице оплаты. Оплата производится онлайн через платёжный сервис Продамус. Чек формируется в соответствии с законодательством о налоге на профессиональный доход.</p>
         <h4>3. Получение</h4>
-        <p>После оплаты Покупатель переходит на страницу конструктора и скачивает Тренажёр. Ссылка также направляется на электронную почту, указанную при оплате. Доступ считается предоставленным с момента открытия ссылки.</p>
+        <p>До оплаты Покупатель выбирает месяц занятий (1-й, 2-й или 3-й). После оплаты Покупатель переходит на страницу конструктора выбранного месяца, настраивает и собирает Тренажёр. Тренажёр собирается один раз: после сборки изменить его настройки нельзя. Готовый файл можно скачать повторно на том же устройстве и в том же браузере. Ссылка также направляется на электронную почту, указанную при оплате. Доступ считается предоставленным с момента открытия ссылки.</p>
         <h4>4. Возврат</h4>
         <p>Если Покупатель не смог получить Тренажёр по техническим причинам на стороне Продавца, Продавец помогает решить проблему или возвращает деньги. Запрос на возврат направляется на почту Продавца; деньги возвращаются тем же способом, которым была произведена оплата, в течение 10 рабочих дней.</p>
         <h4>5. Права</h4>
@@ -279,5 +295,32 @@ footer p{margin:0 0 6px}
   </div>
 </footer>
 
+
+<div class="mdl" id="mdl" hidden role="dialog" aria-modal="true" aria-labelledby="mdlT">
+  <div class="mcard">
+    <button class="mx" type="button" id="mdlX" aria-label="Закрыть">×</button>
+    <h2 id="mdlT">Выбери месяц занятий</h2>
+    <p class="muted">Каждый месяц — новые упражнения и сложнее уровень. Если занимаешься впервые, начни с первого.</p>
+    <div class="mopts">
+      <a class="mopt" data-m="1" href="#"><b>1-й месяц</b><span>База: все виды упражнений с простого уровня, сложность растёт каждые 10 дней.</span></a>
+      <a class="mopt" data-m="2" href="#"><b>2-й месяц</b><span>Для тех, кто прошёл первый: средний и сложный уровень, новые упражнения.</span></a>
+      <a class="mopt" data-m="3" href="#"><b>3-й месяц</b><span>Для тех, кто прошёл два месяца: сложный уровень и ещё новые упражнения.</span></a>
+    </div>
+    <p class="note">999 ₽ за месяц. После оплаты ты сразу попадёшь на страницу, где соберёшь свой тренажёр на выбранный месяц.</p>
+  </div>
+</div>
+<script>
+(function(){
+  var LINKS={1:'https://link.payform.ru/?paymentLinkId=cdb93ee0-7c50-4646-9b69-3e0d1392c12e',2:'https://link.payform.ru/?paymentLinkId=6ac45c6e-55e5-4ab2-9085-776e5fb711c1',3:'https://link.payform.ru/?paymentLinkId=4ba15911-6250-4ca1-842f-554a256d0241'};
+  var m=document.getElementById('mdl');
+  document.querySelectorAll('.mopt').forEach(function(a){var u=LINKS[a.dataset.m]; if(u){a.href=u;}else{a.classList.add('off');a.setAttribute('aria-disabled','true');a.querySelector('span').textContent+=' Скоро.';}});
+  function open(){m.hidden=false;document.getElementById('mdlX').focus();}
+  function close(){m.hidden=true;}
+  document.querySelectorAll('.buy').forEach(function(b){b.addEventListener('click',open);});
+  document.getElementById('mdlX').addEventListener('click',close);
+  m.addEventListener('click',function(e){if(e.target===m)close();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+})();
+</script>
 </body>
 </html>
