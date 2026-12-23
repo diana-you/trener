@@ -311,7 +311,7 @@ footer p{margin:0 0 6px}
 </div>
 <script>
 (function(){
-  var LINKS={1:'',2:''};
+  var LINKS={1:'https://link.payform.ru/?paymentLinkId=8e7b7ae1-c33a-4949-a6b4-1708518edf58',2:'https://link.payform.ru/?paymentLinkId=255f03af-afe4-48a4-8a2d-eeb986459bb6'};
   var m=document.getElementById('mdl');
   document.querySelectorAll('.mopt').forEach(function(a){var u=LINKS[a.dataset.m]; if(u){a.href=u;}else{a.classList.add('off');a.setAttribute('aria-disabled','true');a.querySelector('span').textContent+=' Скоро.';}});
   function open(){m.hidden=false;document.getElementById('mdlX').focus();}
